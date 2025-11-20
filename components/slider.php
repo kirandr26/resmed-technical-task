@@ -3,9 +3,13 @@ $title = get_field('title');
 $bg = get_field('background_color');
 $text = get_field('text');
 
+
+if ($bg === '#fffffff') {
+    $bg = '#ffffff';
+}
 // Determine text color
-$light_bg = ['white', '#ebebeb'];
-$text_color = in_array($bg, $light_bg) ? '#000' : '#fff';
+$light_bg = ['#ffffff', '#ebebeb'];
+$text_color = in_array(strtolower($bg), $light_bg) ? '#000' : '#fff';
 
 // ACF Free: image fields return array → extract URL
 function get_acf_image_url($field_name) {
